@@ -3,12 +3,19 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
-
+import NavBar from './Components/NavBar'
+import Footer from './Components/Footer'
+import Home from './Components/Home'
+import CarParts from './Components/CarParts'
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
+      <NavBar />
+      <Home />
+      <CarParts />
+      <Footer />
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
