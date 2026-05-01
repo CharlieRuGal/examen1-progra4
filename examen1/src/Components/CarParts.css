@@ -48,6 +48,8 @@
   gap: 24px;
 }
 
+.loading,
+.error,
 .no-results,
 .empty-state {
   text-align: center;
