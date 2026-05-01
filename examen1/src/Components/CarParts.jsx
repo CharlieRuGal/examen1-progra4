@@ -5,6 +5,7 @@ const CarParts = () => {
     const [articles, setArticles] = useState([]);
     const [displayedCount, setDisplayedCount] = useState(10);
     const [totalCount, setTotalCount] = useState(0);
+    const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
         const fetchCarParts = async () => {
@@ -25,18 +26,38 @@ const CarParts = () => {
         fetchCarParts();
     }, []);
 
-    const displayedArticles = articles.slice(0, displayedCount);
-    const hasMoreArticles = displayedCount < articles.length;
+    const filteredArticles = articles.filter((article) =>
+        article.articleProductName
+            .toLowerCase()
+            .includes(searchTerm.toLowerCase())
+    );
+
+    const displayedArticles = filteredArticles.slice(0, displayedCount);
+    const hasMoreArticles = displayedCount < filteredArticles.length;
 
     const handleLoadMore = () => {
         setDisplayedCount(displayedCount + 10);
+    };
+
+    const handleSearchChange = (event) => {
+        setSearchTerm(event.target.value);
+        setDisplayedCount(10);
     };
 
     return (
         <section id="car-parts">
             <h1>Repuestos de Carro</h1>
             <p>Total de artículos disponibles: {totalCount}</p>
-            
+
+            <div className="search-bar">
+                <input
+                    type="text"
+                    placeholder="Buscar por nombre del repuesto"
+                    value={searchTerm}
+                    onChange={handleSearchChange}
+                />
+            </div>
+
             <div className="articles-grid">
                 {displayedArticles.map((article) => (
                     <div key={article.articleId} className="article-card">
